@@ -65,9 +65,13 @@ cardapio_lista.append({
     "Café": 18.99,
     "Açúcar": 4.30 })
 
+
+
 cardapio_lista_clear = [{}]
 for item in cardapio_lista:
     cardapio_lista_clear[0].update(item)
+
+
 
 cardapio_lista = cardapio_lista_clear
 
