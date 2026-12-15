@@ -1,58 +1,78 @@
-def calcular_total(escolhas, cardapio):
+def Cardapio(produtos):
+    #Criação da formatação do cardapio
+    #Este print mostrara o caracter "-" 45 vezes
+    print("-" * 45)
+    #Este print mostrara os titulos "PRODUTO" e "PREÇO" com espaçamento apropiado
+    # via ":<25(ou a quantidade de espaço necessario)".
+    print(f"{'PRODUTO':<25}{'PREÇO':>20}")
+    print("-" * 45)
     
-    # Variáveis acumuladoras
+    #Primeiro loop for para PERCORER CADA ITEM DA LISTA.
+    for item in produtos:
+        #Segundo Loop for para PERCORRER CADA CHAVE DOS DICIONARIOS.
+        for nome in item:
+                #variavel para salvar o preço de cada produto (item[nome] chamara
+                #cada chave do dicionario, logo chamara cada preço/valor alocado
+                #a chave).
+                preco = item[nome]
+                #Print de cada item e seu preço (Seguindo formatação do "menu")
+                print(f"{nome:<25} R${preco:>15.2f}")
+    
+    print("-" * 45)
+    #Comando "len(<objeto>)" voltara a quantidade de items em um objeto (neste caso
+    #Voltara a quantidade de itens na lista vulgo a quantidade de itens no menu)
+    print(f"Total de itens: {len(produtos)}")
+    print("-" * 45)
+
+def calcular_total(cardapio):
+    Cardapio(cardapio)
+    produtos = {}
     total_parcial = 0.0
     total_itens = 0
-    
-    # Loop de soma dos valores
-    for escolha in escolhas:
-        nome = escolha["produto"]
-        qtd = escolha["quantidade"]
-        
-        # Busca o preço no cardápio
-        preco = cardapio[nome]
-        
-        # Acumula o valor e a quantidade
-        total_parcial = total_parcial + (preco * qtd)
-        total_itens = total_itens + qtd
-    
-    # Regra R5: se não houver consumo, retorna 0
-    if total_parcial == 0:
-        return 0.0
-    
-    # Regra R3: desconto de 10% se parcial >= 100
-    if total_parcial >= 100:
-        total_parcial = total_parcial - (total_parcial * 0.10)
-    
-    # Regra R4: taxa de serviço se mais de 5 itens
-    if total_itens > 5:
-        total_parcial = total_parcial + 5.00
-    
-    return total_parcial
+    while True:
+        produto = input("Digite o item para adicionar a conta: ")
+        for item in cardapio:
+                if produto in item:
+                    total_parcial = total_parcial + item[produto]
+                    total_itens = total_itens + 1
+                    produtos.update({produto:total_itens})
+                else:
+                    print("Item não esta no cardapio!")
+        controlador = int(input("Deseja adicionar mais um item? Digite 1 para sim e 0 para fechar a conta: "))
+        if controlador == 0:
+            break
+    for item in produtos:
+         print(f"Produto: {item} Quantidade: {produtos[item]}")
+    return total_parcial, total_itens
 
 
 # ------------------- TESTES -------------------
 
 # Cardápio (mesmo formato do código anterior)
-cardapio = {
-    "Arroz": 24.90,
-    "Feijão": 8.50,
+cardapio_lista = []
+
+cardapio_lista.append({
+    "Arroz": 24.90,  
+})
+cardapio_lista.append({
+    "Feijão": 8.50,  
+})
+cardapio_lista.append({
+     "Feijão": 8.50,
     "Macarrão": 5.75,
     "Café": 18.99,
-    "Açúcar": 4.30
-}
+    "Açúcar": 4.30 })
 
-# Escolhas da mesa
-escolhas_mesa = [
-    {"produto": "Arroz",    "quantidade": 2},
-    {"produto": "Feijão",   "quantidade": 3},
-    {"produto": "Café",     "quantidade": 1},
-    {"produto": "Macarrão", "quantidade": 1},
-]
+cardapio_lista_clear = [{}]
+for item in cardapio_lista:
+    cardapio_lista_clear[0].update(item)
+
+cardapio_lista = cardapio_lista_clear
+
 
 # Chamada da função
-total = calcular_total(escolhas_mesa, cardapio)
+total = calcular_total(cardapio_lista)
 
 print("-" * 45)
-print(f"TOTAL A PAGAR: R$ {total:>15.2f}")
+print(f"TOTAL A PAGAR: R${total[0]:>15.2f} TOTAL DE ITENS: {total[1]:>10}")
 print("-" * 45)
