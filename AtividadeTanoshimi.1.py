@@ -31,16 +31,18 @@ def calcular_total(cardapio):
     total_itens = 0
     while True:
         produto = input("Digite o item para adicionar a conta: ")
+        qnt_parcial = int(input("Digite a quantidade: "))
         for item in cardapio:
                 if produto in item:
-                    total_parcial = total_parcial + item[produto]
-                    total_itens = total_itens + 1
-                    produtos.update({produto:total_itens})
+                    total_parcial = total_parcial + (item[produto] * qnt_parcial)
+                    total_itens = total_itens + qnt_parcial
+                    produtos.update({produto:qnt_parcial})
                 else:
                     print("Item não esta no cardapio!")
         controlador = int(input("Deseja adicionar mais um item? Digite 1 para sim e 0 para fechar a conta: "))
         if controlador == 0:
             break
+    print("\n" * 3)
     for item in produtos:
          print(f"Produto: {item} Quantidade: {produtos[item]}")
     return total_parcial, total_itens
@@ -74,5 +76,5 @@ cardapio_lista = cardapio_lista_clear
 total = calcular_total(cardapio_lista)
 
 print("-" * 45)
-print(f"TOTAL A PAGAR: R${total[0]:>15.2f} TOTAL DE ITENS: {total[1]:>10}")
+print(f"TOTAL A PAGAR: R${total[0]:>15.2f} TOTAL DE ITENS: {total[1]:>5}")
 print("-" * 45)
